@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SCIENCE_REVISION: "3319f0cd2beb792f93b4a0b69e1a87618776a446"
+      SCIENCE_REVISION: "e95e8a56fa9a6d39ce93dfa424f208cdcf8aaebc"
     steps:
       - name: Check out validation branch and science history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -36,7 +36,6 @@ jobs:
           sha256sum --check <<'HASHES'
           7899ba20a77ed91ec54962611fbf93afb4c588a16af211686c742cde51d11c29  verification/hosted_ci/capture_hosted_math.cjs
           edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe  verification/hosted_ci/check_rendered_math.py
-          cf2374791bef13f29ce254179ea00aa1c38943272fc1881ec8c188876c22f631  verification/hosted_ci/probe_hosted_math.cjs
           HASHES
           git cat-file -e "$SCIENCE_REVISION^{commit}"
           git show -s --format='%H %T' "$SCIENCE_REVISION"
@@ -48,14 +47,14 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/hosted-deps/node_modules
         run: |
-          node verification/hosted_ci/probe_hosted_math.cjs \
+          node verification/hosted_ci/capture_hosted_math.cjs \
             --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
-            --revision "$SCIENCE_REVISION" --output "$RUNNER_TEMP/hosted-evidence" --page README.md
+            --revision "$SCIENCE_REVISION" --output "$RUNNER_TEMP/hosted-evidence"
       - name: Retain compare results and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: burst-erasure-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          name: burst-erasure-full-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hosted-evidence
           if-no-files-found: warn
           retention-days: 7
