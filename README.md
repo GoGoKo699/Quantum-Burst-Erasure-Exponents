@@ -20,7 +20,7 @@ Three burst types hit pairs among modules 1, 2 and 3. Each has half the intensit
 | Equal-share threshold on any choice of modules, best case | $`\alpha-2`$ |
 | Five-qubit code with shares distributed across all four modules | $`2(\alpha-2)`$ |
 
-The [finite-size bounds](science/finite-size.md) include both large-footprint events and paths formed by smaller disks. An exact full-module calculation shows how the quadratic suppression arises. The model treats one storage interval with perfectly flagged erasures and ideal encoding and recovery. The radius tails are model inputs.
+The [finite-size bounds](science/finite-size.md) include both large-footprint events and paths formed by smaller disks. For the worked Pareto example at $`L=1000`$, they place the five-share infidelity below $`1.720\times10^{-8}`$ and that of every exact equal-share threshold scheme above $`8.330\times10^{-8}`$. The model treats one storage interval with perfectly flagged erasures and ideal encoding and recovery. The radius tails are model inputs.
 
 ## Read the science
 
@@ -40,6 +40,7 @@ From the repository root, run
 
 ```bash
 python3 verification/check.py
+python3 verification/finite_patch.py
 ```
 
 ## Purpose and contact
