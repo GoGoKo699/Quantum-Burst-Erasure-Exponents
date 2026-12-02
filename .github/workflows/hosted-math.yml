@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: burst-erasure-hosted-math
@@ -43,13 +44,18 @@ jobs:
         run: |
           timeout 120 npm install --prefix "$RUNNER_TEMP/hosted-deps" --no-audit --no-fund --fetch-retries=1 playwright@1.56.1 mathjax-full@3.2.1
           timeout 120 "$RUNNER_TEMP/hosted-deps/node_modules/.bin/playwright" install chromium
+      - name: Restore compatible partial capture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46883838673 --repo "$GITHUB_REPOSITORY" --name burst-erasure-full-46883838673-1 --dir "$RUNNER_TEMP/hosted-previous"
       - name: Compare GitHub mathematics
         env:
           NODE_PATH: ${{ runner.temp }}/hosted-deps/node_modules
         run: |
           node verification/hosted_ci/capture_hosted_math.cjs \
             --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
-            --revision "$SCIENCE_REVISION" --output "$RUNNER_TEMP/hosted-evidence"
+            --revision "$SCIENCE_REVISION" --resume-from "$RUNNER_TEMP/hosted-previous" --output "$RUNNER_TEMP/hosted-evidence"
       - name: Retain compare results and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
