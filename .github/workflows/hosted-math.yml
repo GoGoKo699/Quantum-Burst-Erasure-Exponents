@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SCIENCE_REVISION: "e95e8a56fa9a6d39ce93dfa424f208cdcf8aaebc"
+      SCIENCE_REVISION: "f3e283ff278e9982f84671fc2c8295d5b097efb1"
     steps:
       - name: Check out validation branch and science history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
