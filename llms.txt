@@ -1,0 +1,20 @@
+# Quantum Burst Erasure Exponents
+
+> Sharp single-window reliability for planar quantum memories exposed to heralded, spatially correlated Poisson disk erasures.
+
+The proof gives the optimal error exponent from minimum weighted mark covers of complementary module sets. A burst's exponent is its radius-tail exponent minus two. The construction uses a quantum secret-sharing code across local planar surface-code patches. The same model admits equal-marginal examples where choosing recovery sets from the joint burst law doubles the best equal-share threshold exponent.
+
+## Scientific reading
+
+- [Model and resource assumptions](science/model.md)
+- [Exponent, converse and attaining code](science/theorem.md)
+- [Finite-size bounds, four-module example and seven-module example](science/finite-size.md)
+- [Primary comparisons](references/RELATED_WORK.md)
+- [Exact finite checks and calculator](verification/README.md)
+
+## Learning route
+
+- [Preskill source bridge](learning/PRESKILL_BRIDGE.md)
+- [Thirty milestones](learning/MILESTONES.md)
+
+Tail laws, intensity and module count are fixed as patch size grows. The theorem treats ideal storage and heralded erasure correction over one window. The finite calculator checks the discrete coding and covering mechanisms.
